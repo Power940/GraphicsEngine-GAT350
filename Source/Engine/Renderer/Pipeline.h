@@ -28,13 +28,14 @@ namespace STR_FALL
             ImGui::Text(nameString.c_str());
         }
 
+        SDL_GPUCullMode m_cullMode = SDL_GPUCullMode::SDL_GPU_CULLMODE_BACK;
+        bool m_useDepthTest = true;
+
     private:
         SDL_GPUDevice* m_GPUDevice = nullptr;
         SDL_GPUGraphicsPipeline* m_GPUPipeline = nullptr;
 
         std::vector<SDL_GPUVertexBufferDescription> m_vertexBufferDescriptions;
         std::vector<SDL_GPUVertexAttribute> m_vertexAttributes;
-
-        SDL_GPUPrimitiveType m_primitiveType = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
     };
 }

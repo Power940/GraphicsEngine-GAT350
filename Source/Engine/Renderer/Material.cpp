@@ -80,6 +80,22 @@ namespace STR_FALL
 			return false;
 		}
 
+		std::string pipelineCullMode;
+		JSON_READ_NAME(document, "pipeline_cull_mode", pipelineCullMode);
+		if (!fragmentShaderName.empty())
+		{
+			if (pipelineCullMode == "front")
+			{
+				m_pipeline.m_cullMode = SDL_GPU_CULLMODE_FRONT;
+			}
+			else if (pipelineCullMode == "none")
+			{
+				m_pipeline.m_cullMode = SDL_GPU_CULLMODE_NONE;
+			}
+		}
+
+		JSON_READ_NAME(document, "pipeline_use_depth", m_pipeline.m_useDepthTest);
+
 		m_pipeline.AddVertexBuffer(sizeof(Model::Vertex));
 		m_pipeline.AddVertexAttribute(0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, position));
 		m_pipeline.AddVertexAttribute(1, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, offsetof(Model::Vertex, texcoord));
