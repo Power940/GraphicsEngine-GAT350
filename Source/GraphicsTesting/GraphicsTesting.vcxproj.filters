@@ -72,5 +72,17 @@
     <None Include="..\..\Build\Assets\scenes\scene-sky.json">
       <Filter>Scenes</Filter>
     </None>
+    <None Include="..\..\Build\Assets\materials\refraction.material.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\reflection.material.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\refraction.instance.json">
+      <Filter>Materials</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\reflection.instance.json">
+      <Filter>Materials</Filter>
+    </None>
   </ItemGroup>
 </Project>

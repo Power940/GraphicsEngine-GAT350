@@ -32,6 +32,7 @@ namespace STR_FALL
 		JSON_READ_NAME(document, "tiling", m_defaults.tiling);
 		JSON_READ_NAME(document, "offset", m_defaults.offset);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);
+		JSON_READ_NAME(document, "params", m_defaults.params);
 
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_NAME(document, "textures", m_textureSlots);
@@ -80,27 +81,16 @@ namespace STR_FALL
 			return false;
 		}
 
-		std::string pipelineCullMode;
-		JSON_READ_NAME(document, "pipeline_cull_mode", pipelineCullMode);
-		if (!fragmentShaderName.empty())
-		{
-			if (pipelineCullMode == "front")
-			{
-				m_pipeline.m_cullMode = SDL_GPU_CULLMODE_FRONT;
-			}
-			else if (pipelineCullMode == "none")
-			{
-				m_pipeline.m_cullMode = SDL_GPU_CULLMODE_NONE;
-			}
-		}
-
-		JSON_READ_NAME(document, "pipeline_use_depth", m_pipeline.m_useDepthTest);
-
 		m_pipeline.AddVertexBuffer(sizeof(Model::Vertex));
 		m_pipeline.AddVertexAttribute(0, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, position));
 		m_pipeline.AddVertexAttribute(1, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, offsetof(Model::Vertex, texcoord));
 		m_pipeline.AddVertexAttribute(2, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, normal));
 		m_pipeline.AddVertexAttribute(3, SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, offsetof(Model::Vertex, tangent));
+
+		if (JSON_HAS(document, "pipeline"))
+		{
+			m_pipeline.Read(JSON_GET(document, "pipeline"));
+		}
 
 		if (!m_pipeline.Create(*m_vertexShader, *m_fragmentShader, renderer.GetGPUDevice(), renderer.GetWindow()))
 		{

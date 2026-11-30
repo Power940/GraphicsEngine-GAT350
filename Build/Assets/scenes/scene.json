@@ -132,13 +132,13 @@
     {
       "m_active": true,
       "m_typeName": "GameObject",
-      "m_name": "test",
+      "m_name": "test1",
       "m_prototype": false,
       "m_tags": [
         "object"
       ],
       "m_transform": [
-        0,
+        -5,
         0,
         0,
         1,
@@ -152,8 +152,39 @@
         {
           "m_active": true,
           "m_typeName": "ModelComponent",
-          "m_modelName": "models/marth.obj",
-          "m_materials": [ "materials/MarthClothesArmor.instance.json", "materials/MarthSkinHair.instance.json" ]
+          "m_modelName": "models/moon.glb",
+          "m_materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+
+
+
+    {
+      "m_active": true,
+      "m_typeName": "GameObject",
+      "m_name": "test1",
+      "m_prototype": false,
+      "m_tags": [
+        "object"
+      ],
+      "m_transform": [
+        5,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "m_components": [
+        {
+          "m_active": true,
+          "m_typeName": "ModelComponent",
+          "m_modelName": "models/moon.glb",
+          "m_materials": [ "materials/reflection.instance.json" ]
         }
       ]
     },

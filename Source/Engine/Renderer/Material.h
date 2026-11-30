@@ -20,15 +20,7 @@ namespace STR_FALL
 		glm::vec2 tiling = glm::vec2(1.0f);
 		glm::vec2 offset = glm::vec2(0.0f);
 
-		void UpdateGui()
-		{
-			ImGui::DragFloat4("Base Color", glm::value_ptr(baseColor));
-			ImGui::DragFloat3("Specular Color", glm::value_ptr(specularColor));
-			ImGui::DragFloat3("Emissive Color", glm::value_ptr(emissiveColor));
-			ImGui::DragFloat("Shininess", &shininess);
-			ImGui::DragFloat2("Tiling", glm::value_ptr(tiling));
-			ImGui::DragFloat2("Offset", glm::value_ptr(offset));
-		}
+		glm::vec4 params = glm::vec4(1);
 	};
 
 	class Material : public Resource
@@ -70,11 +62,6 @@ namespace STR_FALL
 				{
 					ImGui::Text(textureSlot.c_str());
 				}
-			}
-
-			if (ImGui::CollapsingHeader("Defaults", ImGuiTreeNodeFlags_CollapsingHeader))
-			{
-				m_defaults.UpdateGui();
 			}
 		}
 

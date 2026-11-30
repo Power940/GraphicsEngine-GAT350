@@ -4,5 +4,11 @@
 	"fragment_shader": "shaders/CubeMap.frag",
 	"pipeline_cull_mode": "front",
 	"pipeline_use_depth": false,
-	"textures": [ "cube_map" ]
+	"textures": [ "cube_map" ],
+	"pipeline": {
+		"cull_mode": "front",
+		"depth_compare": "less_equal",
+		"depth_test": true,
+		"depth_write": false
+	}
 }

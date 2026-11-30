@@ -56,6 +56,7 @@ namespace STR_FALL
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
 		JSON_READ_NAME(document, "shininess", m_data.shininess);
+		JSON_READ_NAME(document, "params", m_data.params);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS(document, "textures"))
