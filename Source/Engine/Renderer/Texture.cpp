@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "Texture.h"
 #include "Renderer.h"
+#include "Texture.h"
 #include "Core/File.h"
 #include <SDL3_image/SDL_image.h>
 
@@ -13,6 +13,38 @@ namespace STR_FALL
 			if (m_GPUSampler) SDL_ReleaseGPUSampler(m_GPUDevice, m_GPUSampler);
 			if (m_GPUTexture) SDL_ReleaseGPUTexture(m_GPUDevice, m_GPUTexture);
 		}
+	}
+
+	bool Texture::Create(uint32_t width, uint32_t height, SDL_GPUTextureFormat format, SDL_GPUTextureUsageFlags usage, const Renderer& renderer)
+	{
+		m_GPUDevice = renderer.GetGPUDevice();
+		m_type = TextureType::Texture2D;
+		m_width = width;
+		m_height = height;
+
+		SDL_GPUTextureCreateInfo info = {
+			.type = SDL_GPU_TEXTURETYPE_2D,
+			.format = format,
+			.width = m_width,
+			.height = m_height,
+			.layer_count_or_depth = 1,
+			.num_levels = 1,
+			.sample_count = SDL_GPU_SAMPLECOUNT_1
+		};
+
+		m_GPUTexture = SDL_CreateGPUTexture(m_GPUDevice, &info);
+		if (!m_GPUTexture)
+		{
+			std::cerr << "Could not create texture" << std::endl;
+			return false;
+		}
+
+		if (usage & SDL_GPU_TEXTUREUSAGE_SAMPLER)
+		{
+			CreateSampler();
+		}
+
+		return true;
 	}
 
 	bool Texture::Load(const std::string& filename, const Renderer& renderer)

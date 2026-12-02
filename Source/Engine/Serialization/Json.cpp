@@ -213,7 +213,7 @@ namespace STR_FALL::Json
         if (!array[3].IsNumber() || !array[4].IsNumber() || !array[5].IsNumber()) { std::cerr << "Could not read JSON value (Transform3D): " << name << std::endl; return false; }
         data.m_scale = glm::vec3(array[3].GetFloat(), array[4].GetFloat(), array[5].GetFloat());
         if (!array[6].IsNumber() || !array[7].IsNumber() || !array[8].IsNumber()) { std::cerr << "Could not read JSON value (Transform3D): " << name << std::endl; return false; }
-        data.m_rot = glm::vec3(array[6].GetFloat(), array[7].GetFloat(), array[8].GetFloat());
+        data.SetRotation(glm::vec3(array[6].GetFloat(), array[7].GetFloat(), array[8].GetFloat()));
 
         return true;
     }

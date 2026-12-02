@@ -77,9 +77,11 @@ namespace STR_FALL
 	{
 		FrameUniform frameUniform{};
 
-		auto camera = GetObjectName<GameObject>("camera");
-		if (camera)
+		std::vector<GameObject*> cameras = GetObjectsTag<GameObject>("camera");
+		for (GameObject* camera : cameras)
 		{
+			if (!camera->m_active) { continue; }
+
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent)
 			{
@@ -90,6 +92,8 @@ namespace STR_FALL
 
 				r.SetVertexUniforms(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
 				r.SetFragmentUniforms(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+
+				break;
 			}
 		}
 
