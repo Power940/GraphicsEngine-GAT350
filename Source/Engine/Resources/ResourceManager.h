@@ -27,6 +27,18 @@ namespace STR_FALL
 		requires std::derived_from<T, Resource>
 		res_t<T> GetWithID(const std::string& id, const std::string& name, Args && ...args);
 
+		bool AddRes(const std::string& id, const res_t<Resource>& resource)
+		{
+			if (m_resources.contains(id))
+			{
+				std::cerr << "Resource id is already in map" << std::endl;
+				return false;
+			}
+
+			m_resources[id] = resource;
+			return true;
+		}
+
 		template<typename T>
 		requires std::derived_from<T, Resource>
 		std::vector<T*> GetAllOfType();

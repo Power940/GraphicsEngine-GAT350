@@ -49,7 +49,7 @@
       "m_transform": [
         0,
         0,
-        0,
+        4,
         1,
         1,
         1,
@@ -63,7 +63,8 @@
           "m_typeName": "CameraComponent",
           "m_fov": 80,
           "m_nearPlane": 0.001,
-          "m_farPlane": 2000
+          "m_farPlane": 2000,
+          "m_aspect": 1
         }
       ]
     },
@@ -182,7 +183,7 @@
           "m_active": true,
           "m_typeName": "ModelComponent",
           "m_modelName": "models/cube.obj",
-          "m_materials": [ "materials/moon.instance.json" ]
+          "m_materials": [ "materials/RTT.instance.json" ]
         }
       ]
     }

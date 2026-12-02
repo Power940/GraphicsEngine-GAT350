@@ -8,6 +8,9 @@
 #include <Framework/GameObject.h>
 #include <Renderer/Shader.h>
 #include <Renderer/Material.h>
+#include <Resources/ResourceManager.h>
+
+#define RTT
 
 
 using namespace STR_FALL;
@@ -50,6 +53,8 @@ int main()
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
         renderer
     );
+
+    ResourceManager::ResManager().AddRes("render_texture", colorTexture);
 
     
     Scene s;
@@ -142,14 +147,44 @@ int main()
         STR_Engine::Get().m_editor.BeginFrame();
         STR_Engine::Get().m_editor.Update(s);
 
-        renderer.BeginFrame();
+#ifndef RTT
 
-        s.Draw(renderer);
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
 
-        STR_Engine::Get().m_renderer.EndRenderPass();
-        STR_Engine::Get().m_editor.Draw(renderer);
+            s.Draw(renderer);
 
-        renderer.EndFrame();
+            STR_Engine::Get().m_renderer.EndRenderPass();
+            STR_Engine::Get().m_editor.Draw(renderer);
+
+            renderer.EndFrame();
+        }
+
+#else
+
+        if (renderer.BeginFrame())
+        {
+            s.GetObjectName<GameObject>("cameraA")->m_active = false;
+            s.GetObjectName<GameObject>("cameraB")->m_active = true;
+
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            s.Draw(renderer);
+            STR_Engine::Get().m_renderer.EndRenderPass();
+
+            s.GetObjectName<GameObject>("cameraA")->m_active = true;
+            s.GetObjectName<GameObject>("cameraB")->m_active = false;
+
+            renderer.BeginRenderPass();
+            s.Draw(renderer);
+            STR_Engine::Get().m_renderer.EndRenderPass();
+
+            STR_Engine::Get().m_editor.Draw(renderer);
+
+            renderer.EndFrame();
+        }
+
+#endif
 
         STR_Engine::Get().m_input.SetMouseRelative(0.0f, 0.0f);
     }

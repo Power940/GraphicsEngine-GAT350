@@ -47,6 +47,9 @@ namespace STR_FALL
 
 		bool BeginFrame();
 		bool EndFrame();
+
+		void BeginRenderPass();
+		void BeginRenderPass(class Texture& colorTexture, class Texture& depthTexture);
 		void EndRenderPass();
 
 		void CreateDepthBuffer();

@@ -105,7 +105,6 @@ namespace STR_FALL
             return false;
         }
 
-
         m_GPUSwapchainTexture = nullptr;
         if (!SDL_WaitAndAcquireGPUSwapchainTexture(m_GPUCommandBuffer, m_window, &m_GPUSwapchainTexture, nullptr, nullptr))
         {
@@ -113,7 +112,30 @@ namespace STR_FALL
             return false;
         }
 
-        if (m_GPUSwapchainTexture != nullptr)
+        if (!m_GPUSwapchainTexture)
+        {
+            SDL_SubmitGPUCommandBuffer(m_GPUCommandBuffer);
+            return false;
+        }
+
+        return true;
+    }
+    bool Renderer::EndFrame()
+    {
+        EndRenderPass();
+        if (!SDL_SubmitGPUCommandBuffer(m_GPUCommandBuffer))
+        {
+            std::cerr << "Could not submit command buffer: " << SDL_GetError() << std::endl;
+            return false;
+        }
+        m_GPUCommandBuffer = nullptr;
+        m_GPUSwapchainTexture = nullptr;
+        return true;
+    }
+
+    void Renderer::BeginRenderPass()
+    {
+        if (m_GPUSwapchainTexture)
         {
             // configure the color target attachments (This handles clearing the screen)
             SDL_GPUColorTargetInfo color_target_info{
@@ -134,20 +156,30 @@ namespace STR_FALL
 
             m_GPURenderPass = SDL_BeginGPURenderPass(m_GPUCommandBuffer, &color_target_info, 1, &depthTargetInfo);
         }
-
-        return true;
     }
-    bool Renderer::EndFrame()
+    void Renderer::BeginRenderPass(Texture& colorTexture, Texture& depthTexture)
     {
-        EndRenderPass();
-        if (!SDL_SubmitGPUCommandBuffer(m_GPUCommandBuffer))
+        if (m_GPUSwapchainTexture)
         {
-            std::cerr << "Could not submit command buffer: " << SDL_GetError() << std::endl;
-            return false;
+            // configure the color target attachments (This handles clearing the screen)
+            SDL_GPUColorTargetInfo color_target_info{
+                .texture = colorTexture.GetGPUTexture(),
+                .clear_color = SDL_FColor{ m_clearColor.x, m_clearColor.y, m_clearColor.z, 1.0f },
+                .load_op = SDL_GPU_LOADOP_CLEAR,
+                .store_op = SDL_GPU_STOREOP_STORE,
+            };
+
+            SDL_GPUDepthStencilTargetInfo depthTargetInfo{
+                .texture = depthTexture.GetGPUTexture(),
+                .clear_depth = 1.0f,
+                .load_op = SDL_GPU_LOADOP_CLEAR,
+                .store_op = SDL_GPU_STOREOP_DONT_CARE,
+                .stencil_load_op = SDL_GPU_LOADOP_DONT_CARE,
+                .stencil_store_op = SDL_GPU_STOREOP_DONT_CARE,
+            };
+
+            m_GPURenderPass = SDL_BeginGPURenderPass(m_GPUCommandBuffer, &color_target_info, 1, &depthTargetInfo);
         }
-        m_GPUCommandBuffer = nullptr;
-        m_GPUSwapchainTexture = nullptr;
-        return true;
     }
     void Renderer::EndRenderPass()
     {

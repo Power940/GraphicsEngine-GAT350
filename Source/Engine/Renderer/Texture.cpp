@@ -25,6 +25,7 @@ namespace STR_FALL
 		SDL_GPUTextureCreateInfo info = {
 			.type = SDL_GPU_TEXTURETYPE_2D,
 			.format = format,
+			.usage = usage,
 			.width = m_width,
 			.height = m_height,
 			.layer_count_or_depth = 1,

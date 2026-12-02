@@ -16,6 +16,7 @@ namespace STR_FALL
 		float m_fov = 70.0f;
 		float m_nearPlane = 0.001f;
 		float m_farPlane = 1000.0f;
+		float m_aspect = 0.0f;
 
 		inline const glm::mat4x4& GetView() const { return m_view; }
 		inline const glm::mat4x4& GetProjection() const { return m_projection; }
