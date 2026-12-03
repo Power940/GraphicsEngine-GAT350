@@ -160,9 +160,40 @@
 
 
     {
-      "m_active": true,
+      "m_active": false,
       "m_typeName": "GameObject",
-      "m_name": "Cube",
+      "m_name": "cube",
+      "m_prototype": false,
+      "m_tags": [
+        "object"
+      ],
+      "m_transform": [
+        0,
+        0,
+        3,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "m_components": [
+        {
+          "m_active": true,
+          "m_typeName": "ModelComponent",
+          "m_modelName": "models/cube.obj",
+          "m_materials": [ "materials/RTT.instance.json" ]
+        }
+      ]
+    },
+
+
+
+    {
+      "m_active": false,
+      "m_typeName": "GameObject",
+      "m_name": "PostProcess",
       "m_prototype": false,
       "m_tags": [
         "object"
@@ -182,8 +213,8 @@
         {
           "m_active": true,
           "m_typeName": "ModelComponent",
-          "m_modelName": "models/cube.obj",
-          "m_materials": [ "materials/RTT.instance.json" ]
+          "m_modelName": "models/quad.obj",
+          "m_materials": [ "materials/PostProcess.instance.json" ]
         }
       ]
     }

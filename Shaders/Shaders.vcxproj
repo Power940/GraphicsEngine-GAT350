@@ -20,6 +20,8 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="CubeMap.frag.hlsl" />
+    <FxCompile Include="FullScreen.vert.hlsl" />
+    <FxCompile Include="PostProcess.frag.hlsl" />
     <FxCompile Include="Reflection.vert.hlsl" />
     <FxCompile Include="Refraction.vert.hlsl" />
     <FxCompile Include="SkyBox.vert.hlsl" />

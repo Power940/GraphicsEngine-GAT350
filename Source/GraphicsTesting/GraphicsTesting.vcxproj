@@ -207,6 +207,8 @@
     <None Include="..\..\Build\Assets\materials\Ogre.instance.json" />
     <None Include="..\..\Build\Assets\materials\phong.material.json" />
     <None Include="..\..\Build\Assets\materials\PhongNormal.material.json" />
+    <None Include="..\..\Build\Assets\materials\PostProcess.instance.json" />
+    <None Include="..\..\Build\Assets\materials\PostProcess.material.json" />
     <None Include="..\..\Build\Assets\materials\reflection.instance.json" />
     <None Include="..\..\Build\Assets\materials\reflection.material.json" />
     <None Include="..\..\Build\Assets\materials\refraction.instance.json" />

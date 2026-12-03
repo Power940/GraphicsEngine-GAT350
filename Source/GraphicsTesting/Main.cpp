@@ -10,7 +10,8 @@
 #include <Renderer/Material.h>
 #include <Resources/ResourceManager.h>
 
-#define RTT
+//#define RTT
+#define POST_PROCESS
 
 
 using namespace STR_FALL;
@@ -36,25 +37,26 @@ int main()
 
 
     auto colorTexture = std::make_shared<Texture>();
+    auto depthTexture = std::make_shared<Texture>();
     colorTexture->Create(
-        512,
-        512,
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
         SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
     );
-
-
-    auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
-        512,
-        512,
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
         renderer
     );
+    colorTexture->m_name = "RTT_Color";
+    depthTexture->m_name = "RTT_Depth";
 
     ResourceManager::ResManager().AddRes("render_texture", colorTexture);
+    ResourceManager::ResManager().AddRes("render_texture_depth", depthTexture);
 
     
     Scene s;
@@ -147,15 +149,45 @@ int main()
         STR_Engine::Get().m_editor.BeginFrame();
         STR_Engine::Get().m_editor.Update(s);
 
-#ifndef RTT
+#ifdef RTT
 
         if (renderer.BeginFrame())
         {
-            renderer.BeginRenderPass();
+            s.GetObjectName<GameObject>("cameraA")->m_active = false;
+            s.GetObjectName<GameObject>("cameraB")->m_active = true;
+            s.GetObjectName<GameObject>("Cube")->m_active = false;
 
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
             s.Draw(renderer);
-
             STR_Engine::Get().m_renderer.EndRenderPass();
+
+            s.GetObjectName<GameObject>("cameraA")->m_active = true;
+            s.GetObjectName<GameObject>("cameraB")->m_active = false;
+            s.GetObjectName<GameObject>("Cube")->m_active = true;
+
+            renderer.BeginRenderPass();
+            s.Draw(renderer);
+            STR_Engine::Get().m_renderer.EndRenderPass();
+
+            STR_Engine::Get().m_editor.Draw(renderer);
+
+            renderer.EndFrame();
+        }
+
+#elif defined POST_PROCESS
+
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            s.GetObjectName<GameObject>("PostProcess")->m_active = false;
+            s.Draw(renderer);
+            STR_Engine::Get().m_renderer.EndRenderPass();
+
+            renderer.BeginRenderPass();
+            s.GetObjectName<GameObject>("PostProcess")->m_active = true;
+            s.GetObjectName<GameObject>("PostProcess")->Draw(renderer);
+            STR_Engine::Get().m_renderer.EndRenderPass();
+
             STR_Engine::Get().m_editor.Draw(renderer);
 
             renderer.EndFrame();
@@ -165,20 +197,11 @@ int main()
 
         if (renderer.BeginFrame())
         {
-            s.GetObjectName<GameObject>("cameraA")->m_active = false;
-            s.GetObjectName<GameObject>("cameraB")->m_active = true;
-
-            renderer.BeginRenderPass(*colorTexture, *depthTexture);
-            s.Draw(renderer);
-            STR_Engine::Get().m_renderer.EndRenderPass();
-
-            s.GetObjectName<GameObject>("cameraA")->m_active = true;
-            s.GetObjectName<GameObject>("cameraB")->m_active = false;
-
             renderer.BeginRenderPass();
-            s.Draw(renderer);
-            STR_Engine::Get().m_renderer.EndRenderPass();
 
+            s.Draw(renderer);
+
+            STR_Engine::Get().m_renderer.EndRenderPass();
             STR_Engine::Get().m_editor.Draw(renderer);
 
             renderer.EndFrame();

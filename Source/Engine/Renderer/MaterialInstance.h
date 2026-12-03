@@ -40,6 +40,10 @@ namespace STR_FALL
 			ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling), 0.1f);
 			ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 
+			ImGui::DragFloat("Params [1]", &m_data.params[1], 0.1f);
+			ImGui::DragFloat("Params [2]", &m_data.params[2], 0.1f);
+			ImGui::DragFloat("Params [3]", &m_data.params[3], 0.1f);
+
 			for (auto& Texture : m_textures)
 			{
 				if (Texture) { Texture->UpdateGui(); }
