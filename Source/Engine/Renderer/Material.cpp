@@ -32,7 +32,16 @@ namespace STR_FALL
 		JSON_READ_NAME(document, "tiling", m_defaults.tiling);
 		JSON_READ_NAME(document, "offset", m_defaults.offset);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);
-		JSON_READ_NAME(document, "params", m_defaults.params);
+		JSON_READ_NAME(document, "fparams", m_defaults.fParams);
+
+		std::string material_type;
+		JSON_READ_NAME(document, "matarial_type", material_type);
+		if (material_type == "lit") { m_materialType = MaterialType::Lit; }
+		if (material_type == "unlit") { m_materialType = MaterialType::Unlit; }
+		if (material_type == "postprocess") { m_materialType = MaterialType::PostProcess; }
+		if (material_type == "skybox") { m_materialType = MaterialType::Skybox; }
+		if (material_type == "reflection") { m_materialType = MaterialType::Reflection; }
+		if (material_type == "refraction") { m_materialType = MaterialType::Refraction; }
 
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_NAME(document, "textures", m_textureSlots);

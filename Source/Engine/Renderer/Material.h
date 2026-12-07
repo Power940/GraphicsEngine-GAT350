@@ -7,6 +7,18 @@
 
 namespace STR_FALL
 {
+	enum class PostProcess { GRAYSCALE = 1, INVERT = 2, TINT = 4, GRAIN = 8, SCANLINE = 16, VIGNETTE = 32, POSTERIZE = 64, PIXELATE = 128, WAVE = 256 };
+
+	enum class MaterialType
+	{
+		Lit,
+		Unlit,
+		PostProcess,
+		Skybox,
+		Reflection,
+		Refraction
+	};
+
 	struct MaterialData
 	{
 		glm::vec4 baseColor = glm::vec4(1.0f);
@@ -20,7 +32,8 @@ namespace STR_FALL
 		glm::vec2 tiling = glm::vec2(1.0f);
 		glm::vec2 offset = glm::vec2(0.0f);
 
-		glm::vec4 params = glm::vec4(1);
+		glm::vec4 fParams = glm::vec4(1);
+		glm::uvec4 iParams = glm::vec4(0);
 	};
 
 	class Material : public Resource
@@ -36,6 +49,8 @@ namespace STR_FALL
 		const Pipeline& GetPipeline() const { return m_pipeline; }
 		const std::vector<res_t<Texture>>& GetDefaultTextures() const { return m_defaultTextures; }
 		const res_t<Texture>& GetDefaultTextureAt(size_t slot) const { return m_defaultTextures.at(slot); }
+
+		MaterialType GeMaterialType() const { return m_materialType; }
 
 		bool RecreatePipeline(SDL_Window* window);
 
@@ -73,5 +88,6 @@ namespace STR_FALL
 		MaterialData m_defaults;
 		std::vector<std::string> m_textureSlots;
 		std::vector<res_t<Texture>> m_defaultTextures;
+		MaterialType m_materialType = MaterialType::Lit;
 	};
 }

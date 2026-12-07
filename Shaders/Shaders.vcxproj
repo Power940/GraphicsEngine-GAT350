@@ -37,6 +37,7 @@
   <ItemGroup>
     <None Include="Lighting.hlsli" />
     <None Include="Uniforms.hlsli" />
+    <None Include="Utils.hlsli" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

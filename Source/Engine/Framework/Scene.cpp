@@ -76,6 +76,7 @@ namespace STR_FALL
 	void Scene::Draw(Renderer& r)
 	{
 		FrameUniform frameUniform{};
+		frameUniform.time = STR_Engine::Get().m_time.GetTime();
 
 		std::vector<GameObject*> cameras = GetObjectsTag<GameObject>("camera");
 		for (GameObject* camera : cameras)
