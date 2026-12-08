@@ -49,22 +49,24 @@ namespace STR_FALL
 			ImGui::DragScalar("iParams [2]", ImGuiDataType_U32, &m_data.iParams[2]);
 			ImGui::DragScalar("iParams [3]", ImGuiDataType_U32, &m_data.iParams[3]);
 
-
-			ImGui::CheckboxFlags("Grayscale", &m_data.iParams[0], (uint32_t)PostProcess::GRAYSCALE);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Invert", &m_data.iParams[0], (uint32_t)PostProcess::INVERT);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Tint", &m_data.iParams[0], (uint32_t)PostProcess::TINT);
-			ImGui::CheckboxFlags("Grain", &m_data.iParams[0], (uint32_t)PostProcess::GRAIN);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Scanline", &m_data.iParams[0], (uint32_t)PostProcess::SCANLINE);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Vignette", &m_data.iParams[0], (uint32_t)PostProcess::VIGNETTE);
-			ImGui::CheckboxFlags("Posterize", &m_data.iParams[0], (uint32_t)PostProcess::POSTERIZE);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Pixelate", &m_data.iParams[0], (uint32_t)PostProcess::PIXELATE);
-			ImGui::SameLine();
-			ImGui::CheckboxFlags("Wave", &m_data.iParams[0], (uint32_t)PostProcess::WAVE);
+			if (m_material->GeMaterialType() == MaterialType::PostProcess)
+			{
+				ImGui::CheckboxFlags("Grayscale", &m_data.iParams[0], (uint32_t)PostProcess::GRAYSCALE);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Invert", &m_data.iParams[0], (uint32_t)PostProcess::INVERT);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Tint", &m_data.iParams[0], (uint32_t)PostProcess::TINT);
+				ImGui::CheckboxFlags("Grain", &m_data.iParams[0], (uint32_t)PostProcess::GRAIN);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Scanline", &m_data.iParams[0], (uint32_t)PostProcess::SCANLINE);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Vignette", &m_data.iParams[0], (uint32_t)PostProcess::VIGNETTE);
+				ImGui::CheckboxFlags("Posterize", &m_data.iParams[0], (uint32_t)PostProcess::POSTERIZE);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Pixelate", &m_data.iParams[0], (uint32_t)PostProcess::PIXELATE);
+				ImGui::SameLine();
+				ImGui::CheckboxFlags("Wave", &m_data.iParams[0], (uint32_t)PostProcess::WAVE);
+			}
 
 			for (auto& Texture : m_textures)
 			{
