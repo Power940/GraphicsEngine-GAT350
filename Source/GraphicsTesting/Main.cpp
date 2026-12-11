@@ -18,6 +18,10 @@ using namespace STR_FALL;
 
 int constexpr WINDOW_WIDTH = 1920;
 int constexpr WINDOW_HEIGHT = 1080;
+float constexpr moonsDistFromCenter = 25.0f;
+glm::vec3 constexpr moonsCenter = glm::vec3(0.0f, 27.5f, 10.0f);
+float constexpr moonsSpeed = 0.25f;
+
 
 int main()
 {
@@ -60,33 +64,37 @@ int main()
 
     
     Scene s;
-    s.Load("scenes/scene-sky.json");
+    s.Load("scenes/scene.json");
 
-    //for (int i = 0; i < 20; i++)
-    //{
-    //    std::unique_ptr<GameObject> temp1 = Factory::Instance().Create<GameObject>("protoTree");
-    //    temp1->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
-    //    s.AddObject(std::move(temp1));
+    for (int i = 0; i < 20; i++)
+    {
+        std::unique_ptr<GameObject> temp1 = Factory::Instance().Create<GameObject>("protoTree");
+        temp1->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
+        s.AddObject(std::move(temp1));
 
-    //    std::unique_ptr<GameObject> temp2 = Factory::Instance().Create<GameObject>("protoVineTree");
-    //    temp2->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
-    //    s.AddObject(std::move(temp2));
-    //}
+        std::unique_ptr<GameObject> temp2 = Factory::Instance().Create<GameObject>("protoVineTree");
+        temp2->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
+        s.AddObject(std::move(temp2));
+    }
 
-    //for (int i = 0; i < 10; i++)
-    //{
-    //    std::unique_ptr<GameObject> temp1 = Factory::Instance().Create<GameObject>("protoFox");
-    //    temp1->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
-    //    temp1->SetTransformRotation(glm::vec3(0, RandomFloat(F_PI2, 0.0f), 0));
-    //    s.AddObject(std::move(temp1));
-    //}
+    for (int i = 0; i < 10; i++)
+    {
+        std::unique_ptr<GameObject> temp1 = Factory::Instance().Create<GameObject>("protoFox");
+        temp1->IncrementTransformPos(glm::vec3(RandomFloat(50.0f, -50.0f), 0, RandomFloat(50.0f, -50.0f)));
+        temp1->SetTransformRotation(glm::vec3(0, RandomFloat(F_PI2, 0.0f), 0));
+        s.AddObject(std::move(temp1));
+    }
 
-    //std::unique_ptr<GameObject> moon1 = Factory::Instance().Create<GameObject>("protoMoon");
-    //std::unique_ptr<GameObject> moon2 = Factory::Instance().Create<GameObject>("protoMoon");
-    //moon1->SetTransform(glm::vec3(-17.817, 25.7734, 22.0311));
-    //moon2->SetTransform(glm::vec3(6.90852, 22.5598, 21.043));
-    //s.AddObject(std::move(moon1));
-    //s.AddObject(std::move(moon2));
+    std::unique_ptr<GameObject> moon1 = Factory::Instance().Create<GameObject>("protoMoon");
+    std::unique_ptr<GameObject> moon2 = Factory::Instance().Create<GameObject>("protoMoon");
+    GameObject* moon1ptr = moon1.get();
+    GameObject* moon2ptr = s.GetObjectName<GameObject>("reflection");
+    GameObject* moon3ptr = moon2.get();
+    GameObject* moon4ptr = s.GetObjectName<GameObject>("refraction");
+    s.AddObject(std::move(moon1));
+    s.AddObject(std::move(moon2));
+
+
 
 
     SDL_Event SDLEvent;
@@ -115,6 +123,13 @@ int main()
         float time = STR_Engine::Get().m_time.GetTime();
         float dt = STR_Engine::Get().m_time.GetDeltaTime();
         s.Update(dt);
+
+
+        moon1ptr->SetTransform(moonsCenter + glm::vec3(sinf(time * moonsSpeed) * moonsDistFromCenter, 0.0f, cosf(time * moonsSpeed) * moonsDistFromCenter));
+        moon2ptr->SetTransform(moonsCenter + glm::vec3(sinf(time * moonsSpeed + F_HPI) * moonsDistFromCenter, 0.0f, cosf(time * moonsSpeed + F_HPI) * moonsDistFromCenter));
+        moon3ptr->SetTransform(moonsCenter + glm::vec3(sinf(time * moonsSpeed + F_PI) * moonsDistFromCenter, 0.0f, cosf(time * moonsSpeed + F_PI) * moonsDistFromCenter));
+        moon4ptr->SetTransform(moonsCenter + glm::vec3(sinf(time * moonsSpeed + F_HPI3) * moonsDistFromCenter, 0.0f, cosf(time * moonsSpeed + F_HPI3) * moonsDistFromCenter));
+
 
         if (STR_Engine::Get().m_input.GetKeyPressed(Input::KeyCodes::VK_ESCAPE))
         {

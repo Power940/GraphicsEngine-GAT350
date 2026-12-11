@@ -132,13 +132,14 @@
     {
       "m_active": true,
       "m_typeName": "GameObject",
-      "m_name": "test1",
+      "m_name": "refraction",
       "m_prototype": false,
       "m_tags": [
-        "object"
+        "object",
+        "light"
       ],
       "m_transform": [
-        -5,
+        0,
         0,
         0,
         1,
@@ -154,6 +155,13 @@
           "m_typeName": "ModelComponent",
           "m_modelName": "models/moon.glb",
           "m_materials": [ "materials/refraction.instance.json" ]
+        },
+        {
+          "m_active": true,
+          "m_typeName": "LightComponent",
+          "m_lightTypeName": "point",
+          "m_color": [ 0.8, 0, 1, 1 ],
+          "m_range": 45
         }
       ]
     },
@@ -163,13 +171,14 @@
     {
       "m_active": true,
       "m_typeName": "GameObject",
-      "m_name": "test1",
+      "m_name": "reflection",
       "m_prototype": false,
       "m_tags": [
-        "object"
+        "object",
+        "light"
       ],
       "m_transform": [
-        5,
+        0,
         0,
         0,
         1,
@@ -185,6 +194,13 @@
           "m_typeName": "ModelComponent",
           "m_modelName": "models/moon.glb",
           "m_materials": [ "materials/reflection.instance.json" ]
+        },
+        {
+          "m_active": true,
+          "m_typeName": "LightComponent",
+          "m_lightTypeName": "point",
+          "m_color": [ 0.8, 0, 1, 1 ],
+          "m_range": 45
         }
       ]
     },
@@ -197,15 +213,16 @@
       "m_name": "protoMoon",
       "m_prototype": true,
       "m_tags": [
-        "object"
+        "object",
+        "light"
       ],
       "m_transform": [
         0,
         0,
         0,
-        5,
-        5,
-        5,
+        1,
+        1,
+        1,
         0,
         0,
         0
@@ -216,6 +233,13 @@
           "m_typeName": "ModelComponent",
           "m_modelName": "models/moon.glb",
           "m_materials": [ "materials/moon.instance.json" ]
+        },
+        {
+          "m_active": true,
+          "m_typeName": "LightComponent",
+          "m_lightTypeName": "point",
+          "m_color": [ 1, 1, 1, 1 ],
+          "m_range": 45
         }
       ]
     },
@@ -337,7 +361,7 @@
       ],
       "m_transform": [
         0,
-        2.6,
+        2.5,
         0,
         5,
         5,
@@ -351,6 +375,37 @@
           "m_active": true,
           "m_typeName": "ModelComponent",
           "m_modelName": "models/VineTree.obj"
+        }
+      ]
+    },
+
+
+
+    {
+      "m_active": false,
+      "m_typeName": "GameObject",
+      "m_name": "PostProcess",
+      "m_prototype": false,
+      "m_tags": [
+        "object"
+      ],
+      "m_transform": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "m_components": [
+        {
+          "m_active": true,
+          "m_typeName": "ModelComponent",
+          "m_modelName": "models/quad.obj",
+          "m_materials": [ "materials/PostProcess.instance.json" ]
         }
       ]
     }

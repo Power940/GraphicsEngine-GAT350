@@ -25,14 +25,8 @@
     <FxCompile Include="Reflection.vert.hlsl" />
     <FxCompile Include="Refraction.vert.hlsl" />
     <FxCompile Include="SkyBox.vert.hlsl" />
-    <FxCompile Include="Gouraud.frag.hlsl" />
-    <FxCompile Include="Gouraud.vert.hlsl" />
-    <FxCompile Include="MultiPhong.frag.hlsl" />
-    <FxCompile Include="Phong.frag.hlsl" />
     <FxCompile Include="Phong.vert.hlsl" />
     <FxCompile Include="PhongNormal.frag.hlsl" />
-    <FxCompile Include="Unlit.frag.hlsl" />
-    <FxCompile Include="Unlit.vert.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Lighting.hlsli" />

@@ -1,5 +1,6 @@
 {
 	"type": "material",
+	"matarial_type": "lit",
 	"vertex_shader": "shaders/phong.vert",
 	"fragment_shader": "shaders/PhongNormal.frag",
 	"textures": [ "base_map", "specular_map", "emissive_map", "normal_map" ],

@@ -198,28 +198,17 @@
   <ItemGroup>
     <None Include="..\..\Build\Assets\materials\fox.instance.json" />
     <None Include="..\..\Build\Assets\materials\ground.instance.json" />
-    <None Include="..\..\Build\Assets\materials\Lava.instance.json" />
-    <None Include="..\..\Build\Assets\materials\MarthClothesArmor.instance.json" />
-    <None Include="..\..\Build\Assets\materials\MarthSkinHair.instance.json" />
-    <None Include="..\..\Build\Assets\materials\MoonArrowGrass.instance.json" />
     <None Include="..\..\Build\Assets\materials\moon.instance.json" />
-    <None Include="..\..\Build\Assets\materials\multiphong.material.json" />
-    <None Include="..\..\Build\Assets\materials\Ogre.instance.json" />
-    <None Include="..\..\Build\Assets\materials\phong.material.json" />
     <None Include="..\..\Build\Assets\materials\PhongNormal.material.json" />
     <None Include="..\..\Build\Assets\materials\PostProcess.instance.json" />
     <None Include="..\..\Build\Assets\materials\PostProcess.material.json" />
-    <None Include="..\..\Build\Assets\materials\reflection.instance.json" />
-    <None Include="..\..\Build\Assets\materials\reflection.material.json" />
-    <None Include="..\..\Build\Assets\materials\refraction.instance.json" />
-    <None Include="..\..\Build\Assets\materials\refraction.material.json" />
+    <None Include="..\..\Build\Assets\materials\Reflection.instance.json" />
+    <None Include="..\..\Build\Assets\materials\Reflection.material.json" />
+    <None Include="..\..\Build\Assets\materials\Refraction.instance.json" />
+    <None Include="..\..\Build\Assets\materials\Refraction.material.json" />
     <None Include="..\..\Build\Assets\materials\RTT.instance.json" />
     <None Include="..\..\Build\Assets\materials\SkyBox.instance.json" />
     <None Include="..\..\Build\Assets\materials\SkyBox.material.json" />
-    <None Include="..\..\Build\Assets\materials\space.instance.json" />
-    <None Include="..\..\Build\Assets\materials\unlit.material.json" />
-    <None Include="..\..\Build\Assets\scenes\scene-helm.json" />
-    <None Include="..\..\Build\Assets\scenes\scene-sky.json" />
     <None Include="..\..\Build\Assets\scenes\scene.json" />
     <None Include="..\..\Build\Assets\textures\skybox\skybox.cubemap.json" />
   </ItemGroup>

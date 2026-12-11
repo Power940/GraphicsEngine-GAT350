@@ -1,6 +1,6 @@
 {
 	"type": "material_instance",
-	"material": "materials/refraction.material.json",
+	"material": "materials/Refraction.material.json",
 	"textures": {
 		"cube_map": "textures/skybox/skybox.cubemap.json"
 	}

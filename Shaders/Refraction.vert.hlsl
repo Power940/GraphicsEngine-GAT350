@@ -37,7 +37,7 @@ Output main(Input input)
     float3 worldNormal = normalize(mul((float3x3) object.normalMatrix, input.normal));
     float3 viewDirection = normalize(worldPosition - frame.cameraPosition);
     
-    output.texcoord = refract(viewDirection, worldNormal, 1.0 / material.params[0]);
+    output.texcoord = refract(viewDirection, worldNormal, 1.0 / material.fParams[0]);
     output.position = mul(frame.viewProjection, float4(worldPosition, 1.0f));
 
     return output;

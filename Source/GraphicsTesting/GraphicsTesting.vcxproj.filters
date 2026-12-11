@@ -13,85 +13,58 @@
     <Filter Include="Skyboxes">
       <UniqueIdentifier>{5a9ddbed-442d-46f6-890f-cc31722d1141}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Materials\MaterialBase">
+      <UniqueIdentifier>{02eff6bb-82fc-4d38-8d87-fe358af8a2c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Materials\Instance">
+      <UniqueIdentifier>{749b8d3f-170a-4dcb-84c2-6c93fc2a3698}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\Build\Assets\scenes\scene.json">
       <Filter>Scenes</Filter>
     </None>
-    <None Include="..\..\Build\Assets\materials\phong.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\moon.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\unlit.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\ground.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\space.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\fox.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\multiphong.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\MoonArrowGrass.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\Lava.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\PhongNormal.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\Ogre.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\MarthClothesArmor.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\MarthSkinHair.instance.json">
-      <Filter>Materials</Filter>
-    </None>
     <None Include="..\..\Build\Assets\textures\skybox\skybox.cubemap.json">
       <Filter>Skyboxes</Filter>
     </None>
-    <None Include="..\..\Build\Assets\scenes\scene-helm.json">
-      <Filter>Scenes</Filter>
+    <None Include="..\..\Build\Assets\materials\fox.instance.json">
+      <Filter>Materials\Instance</Filter>
     </None>
-    <None Include="..\..\Build\Assets\materials\SkyBox.instance.json">
-      <Filter>Materials</Filter>
+    <None Include="..\..\Build\Assets\materials\ground.instance.json">
+      <Filter>Materials\Instance</Filter>
     </None>
-    <None Include="..\..\Build\Assets\materials\SkyBox.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\scenes\scene-sky.json">
-      <Filter>Scenes</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\refraction.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\reflection.material.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\refraction.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\reflection.instance.json">
-      <Filter>Materials</Filter>
-    </None>
-    <None Include="..\..\Build\Assets\materials\RTT.instance.json">
-      <Filter>Materials</Filter>
+    <None Include="..\..\Build\Assets\materials\moon.instance.json">
+      <Filter>Materials\Instance</Filter>
     </None>
     <None Include="..\..\Build\Assets\materials\PostProcess.instance.json">
-      <Filter>Materials</Filter>
+      <Filter>Materials\Instance</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\Reflection.instance.json">
+      <Filter>Materials\Instance</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\Refraction.instance.json">
+      <Filter>Materials\Instance</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\RTT.instance.json">
+      <Filter>Materials\Instance</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\SkyBox.instance.json">
+      <Filter>Materials\Instance</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\PhongNormal.material.json">
+      <Filter>Materials\MaterialBase</Filter>
     </None>
     <None Include="..\..\Build\Assets\materials\PostProcess.material.json">
-      <Filter>Materials</Filter>
+      <Filter>Materials\MaterialBase</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\Reflection.material.json">
+      <Filter>Materials\MaterialBase</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\Refraction.material.json">
+      <Filter>Materials\MaterialBase</Filter>
+    </None>
+    <None Include="..\..\Build\Assets\materials\SkyBox.material.json">
+      <Filter>Materials\MaterialBase</Filter>
     </None>
   </ItemGroup>
 </Project>

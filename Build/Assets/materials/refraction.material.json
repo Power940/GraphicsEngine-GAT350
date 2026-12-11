@@ -1,7 +1,8 @@
 {
 	"type": "material",
+	"matarial_type": "refraction",
 	"vertex_shader": "shaders/Refraction.vert",
 	"fragment_shader": "shaders/CubeMap.frag",
-	"params": [1,0,0,0],
+	"fparams": [ 1.33, 0, 0, 0 ],
 	"textures": [ "cube_map" ]
 }

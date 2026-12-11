@@ -1,7 +1,12 @@
 {
 	"type": "material_instance",
-	"material": "materials/unlit.material.json",
+	"material": "materials/PhongNormal.material.json",
 	"tiling": [ 50, 50 ],
-	"base_color": [ 0.5, 0.65, 0.65, 1.0 ],
-	"textures": { "base_map": "textures/forrest_ground_diff.jpg" }
+	"base_color": [ 0.0, 1.0, 1.0, 1.0 ],
+	"textures": {
+		"base_map": "textures/forrest_ground_diff.jpg",
+		"specular_map": "textures/basic/black.png",
+		"emissive_map": "textures/basic/black.png",
+		"normal_map": "textures/basic/normal.png"
+	}
 }
